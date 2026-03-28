@@ -1,0 +1,104 @@
+body {
+    margin: 0;
+    background: #050505;
+    font-family: monospace;
+    overflow: hidden;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    cursor: pointer;
+}
+
+#background {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.6s ease;
+}
+
+/* PERSONAGENS */
+.character {
+    position: absolute;
+    bottom: 120px;
+    height: 45%;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.4s;
+    z-index: 5;
+}
+
+/* ATIVO */
+.character.active {
+    opacity: 1;
+    transform: translateY(0);
+    z-index: 10;
+}
+
+/* POSIÇÕES */
+#char1 { left: 5%; }
+#char2 { left: 20%; }
+#char3 { left: 35%; }
+#char4 { left: 50%; }
+#char5 { left: 65%; }
+
+/* 🔥 ÁGATA (FIX) */
+#char6 {
+    left: 80%;
+    height: 50%;
+}
+
+/* CAIXA */
+#dialogue-box {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+    color: white;
+    border: 2px solid #ff0000;
+    z-index: 100;
+}
+
+#name {
+    color: rgb(241, 71, 71);
+    font-weight: bold;
+}
+
+#text {
+    font-size: 18px;
+}
+
+#credits {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    display: none;
+}
+
+#credits-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    bottom: -100%;
+    color: white;
+    font-size: 24px;
+    line-height: 40px;
+    animation: subirCreditos 20s linear forwards;
+}
+
+@keyframes subirCreditos {
+    from {
+        bottom: -100%;
+    }
+    to {
+        bottom: 100%;
+    }
+}
